@@ -105,28 +105,24 @@ export class App implements OnInit {
     this.formMessage.set('');
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${this.profile.email}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: '48fc7e68-309e-4e0d-9084-2c8e98a8f112',
+          from_name: 'Forhad Portfolio',
           name: name.trim(),
           email: email.trim(),
-          _subject: subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`,
+          subject: subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`,
           message: message.trim(),
-          _template: 'table',
-          _captcha: 'false',
         }),
       });
 
-      if (!res.ok) {
-        throw new Error('Request failed');
-      }
-
       const data = await res.json();
-      if (data.success === 'true' || data.success === true) {
+      if (res.ok && data.success) {
         this.formStatus.set('success');
         this.formMessage.set('Message sent successfully! Thank you — I will get back to you soon.');
         form.reset();
