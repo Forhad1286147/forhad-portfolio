@@ -32,17 +32,14 @@
   color: var(--navy);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
+.brand-avatar {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #1b365d, #2563eb);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
 }
 
 .brand-text .dot {
