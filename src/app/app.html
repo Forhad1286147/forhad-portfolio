@@ -1,0 +1,439 @@
+<!-- STICKY NAVBAR -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" (click)="closeMenu()">
+      <span class="brand-mark">{{ profile.initials }}</span>
+      <span class="brand-text">Forhad<span class="dot">.</span>dev</span>
+    </a>
+
+    <nav class="nav-links" [class.open]="menuOpen()">
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#cv-hub" (click)="closeMenu()">CVs</a>
+      <a href="#skills" (click)="closeMenu()">Skills</a>
+      <a href="#projects" (click)="closeMenu()">Projects</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        [title]="isDark() ? 'Light mode' : 'Dark mode'"
+      >
+        @if (isDark()) {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        }
+      </button>
+
+      <a href="#cv-hub" class="btn btn-sm btn-primary nav-cta">Download CV</a>
+
+      <button
+        type="button"
+        class="icon-btn hamburger"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation menu"
+      >
+        @if (menuOpen()) {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        } @else {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        }
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse"></span>
+          {{ profile.availability }}
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">{{ profile.name }}</span>
+        </h1>
+        <p class="hero-subtitle">{{ profile.headline }}</p>
+
+        <div class="role-tags">
+          @for (role of profile.roles; track role) {
+            <span class="role-chip">{{ role }}</span>
+          }
+        </div>
+
+        <p class="hero-bio">{{ profile.bio }}</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#cv-hub" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CVs (4)
+          </a>
+        </div>
+
+        <div class="hero-socials">
+          <a [href]="profile.github" target="_blank" rel="noopener" class="social-link" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a [href]="profile.codeforces" target="_blank" rel="noopener" class="social-link" title="Codeforces">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Codeforces: {{ profile.codeforcesHandle }}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-card">
+          <div class="photo-frame">
+            <img [src]="profile.photo" [alt]="profile.name" />
+          </div>
+          <div class="float-badge badge-top">
+            <span class="badge-dot blue"></span>
+            .NET 10 &amp; Angular 21
+          </div>
+          <div class="float-badge badge-bottom">
+            <span class="badge-dot green"></span>
+            Flutter • SQL Server • PostgreSQL
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS & ABOUT -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-card">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="about-card">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">Building Clean, Reliable Software End-to-End</h2>
+        <p class="about-text">
+          I'm a Dhaka-based Software Developer currently working at <strong>Banglar Alo IT</strong>.
+          With intensive professional training from both <strong>IsDB-BISEW / PeopleNTech (788 hours)</strong>
+          and <strong>NSDA (.NET Development, 6 months)</strong>, I deliver production-ready applications across
+          the full stack—from 4-layer Clean Architecture <strong>.NET 10 Web APIs</strong> and optimized
+          <strong>SQL Server / PostgreSQL</strong> databases to modern <strong>Angular 21</strong>,
+          <strong>React 19</strong>, and cross-platform <strong>Flutter</strong> mobile apps.
+        </p>
+        <div class="about-meta">
+          <span>📍 {{ profile.location }}</span>
+          <span>📞 {{ profile.phone }}</span>
+          <span>✉️ {{ profile.email }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE-SPECIFIC CV DOWNLOAD HUB -->
+  <section id="cv-hub" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Tailored Resumes</div>
+        <h2 class="section-title">Download My Role-Specific CV</h2>
+        <p class="section-desc">Choose the PDF resume tailored for the position you are hiring for.</p>
+      </div>
+
+      <div class="cv-grid">
+        @for (cv of cvDownloads; track cv.title) {
+          <article class="cv-card">
+            <div class="cv-badge">{{ cv.badge }}</div>
+            <h3 class="cv-title">{{ cv.title }}</h3>
+            <p class="cv-sub">{{ cv.subtitle }}</p>
+            <p class="cv-desc">{{ cv.description }}</p>
+            <div class="cv-actions">
+              <a [href]="cv.file" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Preview</a>
+              <a [href]="cv.file" download class="btn btn-sm btn-primary">Download PDF</a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Tech Stack</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-desc">Core technologies, frameworks, databases, and engineering practices I work with daily.</p>
+      </div>
+
+      <div class="skills-grid">
+        @for (group of skillGroups; track group.category) {
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon">{{ group.icon }}</span>
+              <h3>{{ group.category }}</h3>
+            </div>
+            <div class="skill-pills">
+              @for (item of group.items; track item) {
+                <span class="pill">{{ item }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SHOWCASE -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Portfolio Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Filter by stack to explore real-world web, enterprise backend, and Flutter mobile applications.</p>
+      </div>
+
+      <div class="filter-bar">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="selectedCategory() === cat"
+            (click)="selectCategory(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+
+      <div class="projects-grid">
+        @for (project of filteredProjects(); track project.id) {
+          <article class="project-card" (click)="openProject(project)">
+            <div class="project-banner" [style.background]="project.gradient">
+              <span class="project-cat">{{ project.category }}</span>
+              <span class="project-year">{{ project.year }}</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p class="project-tagline">{{ project.tagline }}</p>
+              <p class="project-summary">{{ project.summary }}</p>
+              <div class="project-tech">
+                @for (t of project.tech.slice(0, 4); track t) {
+                  <span class="tech-tag">{{ t }}</span>
+                }
+                @if (project.tech.length > 4) {
+                  <span class="tech-tag more">+{{ project.tech.length - 4 }}</span>
+                }
+              </div>
+              <button type="button" class="project-link" (click)="openProject(project); $event.stopPropagation()">
+                View Details →
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE, TRAINING & EDUCATION -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Background</div>
+        <h2 class="section-title">Experience, Training &amp; Education</h2>
+      </div>
+
+      <div class="timeline-layout">
+        <div class="timeline-col">
+          <h3 class="col-heading">Work Experience</h3>
+          @for (item of experience; track item.title) {
+            <div class="timeline-card highlight-card">
+              <div class="timeline-top">
+                <span class="timeline-badge work">{{ item.period }}</span>
+              </div>
+              <h4>{{ item.title }}</h4>
+              <p class="timeline-org">{{ item.org }}</p>
+              <ul class="timeline-list">
+                @for (d of item.details; track d) {
+                  <li>{{ d }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <h3 class="col-heading mt">Professional Training</h3>
+          @for (item of training; track item.title) {
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-badge training">{{ item.period }}</span>
+              </div>
+              <h4>{{ item.title }}</h4>
+              <p class="timeline-org">{{ item.org }}</p>
+              <ul class="timeline-list">
+                @for (d of item.details; track d) {
+                  <li>{{ d }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="timeline-col">
+          <h3 class="col-heading">Education</h3>
+          <div class="edu-stack">
+            @for (edu of education; track edu.title) {
+              <div class="edu-card">
+                <div>
+                  <h4>{{ edu.title }}</h4>
+                  <p class="timeline-org">{{ edu.org }}</p>
+                </div>
+                <span class="edu-year">{{ edu.period }}</span>
+              </div>
+            }
+          </div>
+
+          <h3 class="col-heading mt">Reference</h3>
+          <div class="timeline-card ref-card">
+            <h4>{{ reference.name }}</h4>
+            <p class="timeline-org">{{ reference.role }} • {{ reference.company }}</p>
+            <div class="ref-links">
+              <a [href]="'mailto:' + reference.email">{{ reference.email }}</a>
+              <span>{{ reference.phone }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Let's Build Something Great Together</h2>
+        <p class="section-desc">Available for full-time roles, freelance projects, and software engineering collaborations.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Email</span>
+              <a [href]="'mailto:' + profile.email" class="contact-val">{{ profile.email }}</a>
+            </div>
+            <button type="button" class="copy-btn" (click)="copyText(profile.email, 'email')">
+              {{ copiedField() === 'email' ? 'Copied!' : 'Copy' }}
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Phone / WhatsApp</span>
+              <a [href]="'tel:' + profile.phone" class="contact-val">{{ profile.phone }}</a>
+            </div>
+            <button type="button" class="copy-btn" (click)="copyText(profile.phone, 'phone')">
+              {{ copiedField() === 'phone' ? 'Copied!' : 'Copy' }}
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-val">{{ profile.location }}</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" (submit)="sendEmail($event, nameInput.value, emailInput.value, subjectInput.value, msgInput.value)">
+          <div class="form-row">
+            <label>
+              <span>Your Name</span>
+              <input #nameInput type="text" placeholder="Enter your name" required />
+            </label>
+            <label>
+              <span>Your Email</span>
+              <input #emailInput type="email" placeholder="you@example.com" required />
+            </label>
+          </div>
+          <label>
+            <span>Subject</span>
+            <input #subjectInput type="text" placeholder="Job Opportunity / Project Inquiry" />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea #msgInput rows="4" placeholder="Tell me about your role or project..." required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {{ currentYear }} <strong>{{ profile.name }}</strong>. Built with Angular 21.</p>
+    <div class="footer-links">
+      <a [href]="profile.github" target="_blank" rel="noopener">GitHub</a>
+      <a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a [href]="profile.codeforces" target="_blank" rel="noopener">Codeforces</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- PROJECT DETAILS MODAL -->
+@if (activeProject(); as proj) {
+  <div class="modal-backdrop" (click)="closeProject()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-banner" [style.background]="proj.gradient">
+        <div>
+          <span class="project-cat">{{ proj.category }} • {{ proj.year }}</span>
+          <h3>{{ proj.title }}</h3>
+          <p>{{ proj.tagline }}</p>
+        </div>
+        <button type="button" class="modal-close" (click)="closeProject()" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-role"><strong>Role:</strong> {{ proj.role }}</p>
+        <p class="modal-summary">{{ proj.summary }}</p>
+        <h4>Key Highlights</h4>
+        <ul class="timeline-list">
+          @for (h of proj.highlights; track h) {
+            <li>{{ h }}</li>
+          }
+        </ul>
+        <h4>Technologies Used</h4>
+        <div class="skill-pills">
+          @for (t of proj.tech; track t) {
+            <span class="pill">{{ t }}</span>
+          }
+        </div>
+        <div class="modal-footer">
+          <a [href]="profile.github" target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile</a>
+          <button type="button" class="btn btn-primary" (click)="closeProject()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
