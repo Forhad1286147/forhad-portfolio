@@ -8,10 +8,15 @@ export interface CvItem {
   description: string;
 }
 
+export interface SkillItem {
+  name: string;
+  icon?: string;
+}
+
 export interface SkillGroup {
   category: string;
   icon: string;
-  items: string[];
+  items: SkillItem[];
 }
 
 export interface ProjectItem {
@@ -41,10 +46,10 @@ export const PROFILE = {
   initials: 'FH',
   headline: 'Full-Stack & Mobile App Developer',
   roles: [
-    '.NET 10 & ASP.NET Core',
-    'Angular 21 Developer',
-    'React 19 Developer',
-    'Flutter App Developer',
+    { name: '.NET 10 & ASP.NET Core', icon: 'devicon-dotnetcore-plain colored' },
+    { name: 'Angular 21 Developer', icon: 'devicon-angular-plain colored' },
+    { name: 'React 19 Developer', icon: 'devicon-react-original colored' },
+    { name: 'Flutter App Developer', icon: 'devicon-flutter-plain colored' },
   ],
   bio: 'Results-focused Software Developer currently working at Banglar Alo IT, building scalable enterprise web apps, RESTful APIs, ERP platforms, and cross-platform Flutter mobile applications backed by SQL Server and PostgreSQL.',
   location: '31/1 Purana Paltan, Dhaka-1000, Bangladesh',
@@ -99,28 +104,72 @@ export const CV_DOWNLOADS: CvItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend & APIs',
-    icon: '⚙',
-    items: ['C#', 'ASP.NET Core', '.NET 10 / 8', 'RESTful Web API', 'ASP.NET MVC', 'SignalR', 'Background Services', 'Blazor'],
+    icon: 'devicon-dotnetcore-plain colored',
+    items: [
+      { name: 'C#', icon: 'devicon-csharp-plain colored' },
+      { name: 'ASP.NET Core', icon: 'devicon-dotnetcore-plain colored' },
+      { name: '.NET 10 / 8', icon: 'devicon-dot-net-plain-wordmark colored' },
+      { name: 'RESTful Web API' },
+      { name: 'ASP.NET MVC', icon: 'devicon-dotnetcore-plain colored' },
+      { name: 'SignalR' },
+      { name: 'Background Services' },
+      { name: 'Blazor', icon: 'devicon-blazor-original colored' },
+    ],
   },
   {
     category: 'Frontend Web',
-    icon: '◈',
-    items: ['Angular 21', 'React 19', 'TypeScript', 'JavaScript (ES6+)', 'Vite 8', 'RxJS & Signals', 'HTML5 / CSS3', 'Bootstrap'],
+    icon: 'devicon-angular-plain colored',
+    items: [
+      { name: 'Angular 21', icon: 'devicon-angular-plain colored' },
+      { name: 'React 19', icon: 'devicon-react-original colored' },
+      { name: 'TypeScript', icon: 'devicon-typescript-plain colored' },
+      { name: 'JavaScript (ES6+)', icon: 'devicon-javascript-plain colored' },
+      { name: 'Vite 8', icon: 'devicon-vitejs-plain colored' },
+      { name: 'RxJS & Signals', icon: 'devicon-rxjs-plain colored' },
+      { name: 'HTML5 / CSS3', icon: 'devicon-html5-plain colored' },
+      { name: 'Bootstrap', icon: 'devicon-bootstrap-plain colored' },
+    ],
   },
   {
     category: 'Mobile Development',
-    icon: '▣',
-    items: ['Flutter 3.47+', 'Dart', 'Provider', 'Firebase OTP', 'REST Integration', 'Material UI', 'APK & Play Store Release'],
+    icon: 'devicon-flutter-plain colored',
+    items: [
+      { name: 'Flutter 3.47+', icon: 'devicon-flutter-plain colored' },
+      { name: 'Dart', icon: 'devicon-dart-plain colored' },
+      { name: 'Provider' },
+      { name: 'Firebase OTP', icon: 'devicon-firebase-plain colored' },
+      { name: 'REST Integration' },
+      { name: 'Material UI', icon: 'devicon-materialui-plain colored' },
+      { name: 'APK & Play Store Release', icon: 'devicon-android-plain colored' },
+    ],
   },
   {
     category: 'Databases & ORM',
-    icon: '⛁',
-    items: ['SQL Server', 'PostgreSQL', 'Entity Framework Core', 'Dapper', 'LINQ', 'Stored Procedures', 'Views & Triggers', 'Code-First Migrations'],
+    icon: 'devicon-postgresql-plain colored',
+    items: [
+      { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' },
+      { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
+      { name: 'Entity Framework Core', icon: 'devicon-entityframeworkcore-plain colored' },
+      { name: 'Dapper' },
+      { name: 'LINQ' },
+      { name: 'Stored Procedures' },
+      { name: 'Views & Triggers' },
+      { name: 'Code-First Migrations' },
+    ],
   },
   {
     category: 'Architecture & Tools',
-    icon: '⬡',
-    items: ['Clean Architecture', 'SOLID Principles', 'Repository Pattern', 'JWT & RBAC', 'Swagger / Scalar', 'Postman', 'Docker', 'Git & GitHub'],
+    icon: 'devicon-docker-plain colored',
+    items: [
+      { name: 'Clean Architecture' },
+      { name: 'SOLID Principles' },
+      { name: 'Repository Pattern' },
+      { name: 'JWT & RBAC' },
+      { name: 'Swagger / Scalar', icon: 'devicon-swagger-plain colored' },
+      { name: 'Postman', icon: 'devicon-postman-plain colored' },
+      { name: 'Docker', icon: 'devicon-docker-plain colored' },
+      { name: 'Git & GitHub', icon: 'devicon-git-plain colored' },
+    ],
   },
 ];
 

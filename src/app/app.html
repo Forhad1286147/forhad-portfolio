@@ -65,8 +65,11 @@
         <p class="hero-subtitle">{{ profile.headline }}</p>
 
         <div class="role-tags">
-          @for (role of profile.roles; track role) {
-            <span class="role-chip">{{ role }}</span>
+          @for (role of profile.roles; track role.name) {
+            <span class="role-chip">
+              <i [class]="role.icon + ' chip-icon'" aria-hidden="true"></i>
+              {{ role.name }}
+            </span>
           }
         </div>
 
@@ -188,12 +191,19 @@
         @for (group of skillGroups; track group.category) {
           <div class="skill-card">
             <div class="skill-card-head">
-              <span class="skill-icon">{{ group.icon }}</span>
+              <span class="skill-icon">
+                <i [class]="group.icon" aria-hidden="true"></i>
+              </span>
               <h3>{{ group.category }}</h3>
             </div>
             <div class="skill-pills">
-              @for (item of group.items; track item) {
-                <span class="pill">{{ item }}</span>
+              @for (item of group.items; track item.name) {
+                <span class="pill">
+                  @if (item.icon) {
+                    <i [class]="item.icon + ' pill-icon'" aria-hidden="true"></i>
+                  }
+                  {{ item.name }}
+                </span>
               }
             </div>
           </div>

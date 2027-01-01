@@ -224,13 +224,21 @@
 }
 
 .role-chip {
-  padding: 0.3rem 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
+}
+
+.chip-icon {
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .hero-bio {
@@ -520,12 +528,13 @@
 .skill-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .skill-card h3 {
@@ -541,13 +550,27 @@
 }
 
 .pill {
-  padding: 0.34rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.72rem;
   border-radius: 8px;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-border);
+}
+
+.pill-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 /* ---------------- PROJECTS ---------------- */
