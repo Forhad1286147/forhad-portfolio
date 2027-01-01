@@ -39,6 +39,8 @@ export class App implements OnInit {
   readonly selectedCategory = signal<ProjectCategory>('All');
   readonly activeProject = signal<ProjectItem | null>(null);
   readonly copiedField = signal<'email' | 'phone' | null>(null);
+  readonly formStatus = signal<'idle' | 'sending' | 'success' | 'error'>('idle');
+  readonly formMessage = signal('');
 
   readonly filteredProjects = computed(() => {
     const cat = this.selectedCategory();
@@ -95,12 +97,45 @@ export class App implements OnInit {
     }, 2000);
   }
 
-  sendEmail(event: Event, name: string, email: string, subject: string, message: string): void {
+  async sendEmail(event: Event, form: HTMLFormElement, name: string, email: string, subject: string, message: string): Promise<void> {
     event.preventDefault();
-    const mailSubject = encodeURIComponent(subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`);
-    const mailBody = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${this.profile.email}?subject=${mailSubject}&body=${mailBody}`;
+    if (this.formStatus() === 'sending') return;
+
+    this.formStatus.set('sending');
+    this.formMessage.set('');
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${this.profile.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _subject: subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`,
+          message: message.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error('Request failed');
+      }
+
+      const data = await res.json();
+      if (data.success === 'true' || data.success === true) {
+        this.formStatus.set('success');
+        this.formMessage.set('Message sent successfully! Thank you — I will get back to you soon.');
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Could not send message');
+      }
+    } catch {
+      this.formStatus.set('error');
+      this.formMessage.set('Could not send automatically right now. Please email me directly at ' + this.profile.email);
+    }
   }
 }

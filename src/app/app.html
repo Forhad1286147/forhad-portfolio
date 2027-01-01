@@ -373,7 +373,7 @@
           </div>
         </div>
 
-        <form class="contact-form" (submit)="sendEmail($event, nameInput.value, emailInput.value, subjectInput.value, msgInput.value)">
+        <form #contactForm class="contact-form" (submit)="sendEmail($event, contactForm, nameInput.value, emailInput.value, subjectInput.value, msgInput.value)">
           <div class="form-row">
             <label>
               <span>Your Name</span>
@@ -392,7 +392,21 @@
             <span>Message</span>
             <textarea #msgInput rows="4" placeholder="Tell me about your role or project..." required></textarea>
           </label>
-          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+
+          @if (formStatus() === 'success') {
+            <div class="form-alert success" role="status">
+              ✅ {{ formMessage() }}
+            </div>
+          }
+          @if (formStatus() === 'error') {
+            <div class="form-alert error" role="alert">
+              ⚠️ {{ formMessage() }}
+            </div>
+          }
+
+          <button type="submit" class="btn btn-primary btn-full" [disabled]="formStatus() === 'sending'">
+            {{ formStatus() === 'sending' ? 'Sending...' : 'Send Message' }}
+          </button>
         </form>
       </div>
     </div>
