@@ -5,7 +5,9 @@ export interface CvItem {
   subtitle: string;
   badge: string;
   file: string;
+  filename: string;
   description: string;
+  primary?: boolean;
 }
 
 export interface SkillItem {
@@ -44,14 +46,14 @@ export interface TimelineItem {
 export const PROFILE = {
   name: 'Md. Forhad Hossain',
   initials: 'FH',
-  headline: 'Full-Stack & Mobile App Developer',
+  headline: 'Flutter & Mobile App Developer',
   roles: [
+    { name: 'Flutter App Developer', icon: 'devicon-flutter-plain colored' },
     { name: '.NET 10 & ASP.NET Core', icon: 'devicon-dotnetcore-plain colored' },
     { name: 'Angular 21 Developer', icon: 'devicon-angular-plain colored' },
     { name: 'React 19 Developer', icon: 'devicon-react-original colored' },
-    { name: 'Flutter App Developer', icon: 'devicon-flutter-plain colored' },
   ],
-  bio: 'Results-focused Software Developer currently working at Banglar Alo IT, building scalable enterprise web apps, RESTful APIs, ERP platforms, and cross-platform Flutter mobile applications backed by SQL Server and PostgreSQL.',
+  bio: 'Results-focused Flutter & Mobile App Developer currently working at Banglar Alo IT, building cross-platform Android & iOS apps alongside scalable ASP.NET Core / .NET 10 APIs, Angular 21 & React 19 web apps, backed by SQL Server and PostgreSQL.',
   location: '31/1 Purana Paltan, Dhaka-1000, Bangladesh',
   phone: '+880 1747 944528',
   email: 'forhad121398@gmail.com',
@@ -72,31 +74,36 @@ export const STATS = [
 
 export const CV_DOWNLOADS: CvItem[] = [
   {
+    title: 'Flutter App Developer',
+    subtitle: 'Mobile App Developer CV',
+    badge: 'Primary • Flutter',
+    file: '/assets/cv/Md_Forhad_Hossain_Flutter_App_Developer_CV.pdf',
+    filename: 'Md_Forhad_Hossain_Flutter_App_Developer_CV.pdf',
+    description: 'Android & iOS apps, Provider, Firebase OTP, bKash/Nagad/COD & Play Store releases.',
+    primary: true,
+  },
+  {
     title: '.NET & Angular 21',
     subtitle: 'Full-Stack Web Developer CV',
     badge: 'Angular 21',
-    file: 'assets/cv/Md_Forhad_Hossain_DotNet_Angular21_Developer_CV.pdf',
+    file: '/assets/cv/Md_Forhad_Hossain_DotNet_Angular21_Developer_CV.pdf',
+    filename: 'Md_Forhad_Hossain_DotNet_Angular21_Developer_CV.pdf',
     description: 'ASP.NET Core / .NET 10, Angular 21, TypeScript, SignalR, SQL Server & PostgreSQL.',
   },
   {
     title: '.NET & React 19',
     subtitle: 'Full-Stack Web Developer CV',
     badge: 'React 19',
-    file: 'assets/cv/Md_Forhad_Hossain_DotNet_React19_Developer_CV.pdf',
+    file: '/assets/cv/Md_Forhad_Hossain_DotNet_React19_Developer_CV.pdf',
+    filename: 'Md_Forhad_Hossain_DotNet_React19_Developer_CV.pdf',
     description: 'ASP.NET Core Web API, React 19, Vite 8, TypeScript, Clean Architecture & EF Core.',
-  },
-  {
-    title: 'Flutter App Developer',
-    subtitle: 'Mobile App Developer CV',
-    badge: 'Flutter',
-    file: 'assets/cv/Md_Forhad_Hossain_Flutter_App_Developer_CV.pdf',
-    description: 'Android & iOS apps, Provider, Firebase OTP, bKash/Nagad/COD & Play Store releases.',
   },
   {
     title: '.NET Backend Developer',
     subtitle: 'Backend & API Engineer CV',
     badge: 'Backend',
-    file: 'assets/cv/Md_Forhad_Hossain_DotNet_Backend_Developer_CV.pdf',
+    file: '/assets/cv/Md_Forhad_Hossain_DotNet_Backend_Developer_CV.pdf',
+    filename: 'Md_Forhad_Hossain_DotNet_Backend_Developer_CV.pdf',
     description: 'C#, Clean Architecture, REST APIs, SQL Server, PostgreSQL, Dapper, JWT & Docker.',
   },
 ];

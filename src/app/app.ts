@@ -26,6 +26,7 @@ export class App implements OnInit {
   readonly profile = PROFILE;
   readonly stats = STATS;
   readonly cvDownloads = CV_DOWNLOADS;
+  readonly primaryCv = CV_DOWNLOADS[0];
   readonly skillGroups = SKILL_GROUPS;
   readonly categories = PROJECT_CATEGORIES;
   readonly experience = EXPERIENCE;
@@ -95,6 +96,25 @@ export class App implements OnInit {
         this.copiedField.set(null);
       }
     }, 2000);
+  }
+
+  async downloadCv(cv: { file: string; filename: string }, event?: Event): Promise<void> {
+    event?.preventDefault();
+    try {
+      const response = await fetch(cv.file);
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = cv.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch {
+      window.open(cv.file, '_blank', 'noopener');
+    }
   }
 
   async sendEmail(event: Event, form: HTMLFormElement, name: string, email: string, subject: string, message: string): Promise<void> {

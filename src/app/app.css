@@ -462,6 +462,16 @@
   border-color: var(--accent-border);
 }
 
+.cv-card.cv-primary {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.14);
+}
+
+.cv-badge.primary-badge {
+  background: linear-gradient(135deg, #1b365d, #2563eb);
+  color: #fff;
+}
+
 .cv-badge {
   align-self: flex-start;
   padding: 0.25rem 0.65rem;

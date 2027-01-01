@@ -30,7 +30,7 @@
         }
       </button>
 
-      <a href="#cv-hub" class="btn btn-sm btn-primary nav-cta">Download CV</a>
+      <a [href]="primaryCv.file" [attr.download]="primaryCv.filename" (click)="downloadCv(primaryCv, $event)" class="btn btn-sm btn-primary nav-cta">Download CV</a>
 
       <button
         type="button"
@@ -76,13 +76,13 @@
         <p class="hero-bio">{{ profile.bio }}</p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
+          <a [href]="primaryCv.file" [attr.download]="primaryCv.filename" (click)="downloadCv(primaryCv, $event)" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download App Dev CV
+          </a>
+          <a href="#projects" class="btn btn-outline">
             View Projects
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="#cv-hub" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download CVs (4)
           </a>
         </div>
 
@@ -109,11 +109,11 @@
           </div>
           <div class="float-badge badge-top">
             <span class="badge-dot blue"></span>
-            .NET 10 &amp; Angular 21
+            Flutter • Android &amp; iOS
           </div>
           <div class="float-badge badge-bottom">
             <span class="badge-dot green"></span>
-            Flutter • SQL Server • PostgreSQL
+            .NET 10 • SQL Server • PostgreSQL
           </div>
         </div>
       </div>
@@ -163,14 +163,14 @@
 
       <div class="cv-grid">
         @for (cv of cvDownloads; track cv.title) {
-          <article class="cv-card">
-            <div class="cv-badge">{{ cv.badge }}</div>
+          <article class="cv-card" [class.cv-primary]="cv.primary">
+            <div class="cv-badge" [class.primary-badge]="cv.primary">{{ cv.badge }}</div>
             <h3 class="cv-title">{{ cv.title }}</h3>
             <p class="cv-sub">{{ cv.subtitle }}</p>
             <p class="cv-desc">{{ cv.description }}</p>
             <div class="cv-actions">
               <a [href]="cv.file" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Preview</a>
-              <a [href]="cv.file" download class="btn btn-sm btn-primary">Download PDF</a>
+              <a [href]="cv.file" [attr.download]="cv.filename" (click)="downloadCv(cv, $event)" class="btn btn-sm btn-primary">Download PDF</a>
             </div>
           </article>
         }
