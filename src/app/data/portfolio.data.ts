@@ -69,7 +69,7 @@ export const STATS = [
   { value: '1+', label: 'Years Experience' },
   { value: '10+', label: 'Real-World Projects' },
   { value: '4', label: 'Role Specializations' },
-  { value: '788h+', label: 'IsDB-BISEW + NSDA' },
+  { value: '1,148h', label: 'IsDB (788h) + NSDA (360h)' },
 ];
 
 export const CV_DOWNLOADS: CvItem[] = [
@@ -366,12 +366,12 @@ export const EXPERIENCE: TimelineItem[] = [
 
 export const TRAINING: TimelineItem[] = [
   {
-    title: '.NET Development (6 Months)',
-    org: 'NSDA',
-    period: 'Feb 2026 – Jul 2026',
+    title: 'Web Application Development with ASP.Net, Level-4',
+    org: 'NSDA (National Skills Development Authority)',
+    period: 'Feb 2026 – Jul 2026  •  360 Hours',
     type: 'Training',
     details: [
-      'Intensive 6-month professional training focused on .NET development, backend API engineering, and database integration.',
+      'National Skills Certificate (BNQF Level-4, 360 hours) covering C#, OOP, ASP.NET MVC, relational databases, web design, and project work.',
     ],
   },
   {
